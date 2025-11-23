@@ -1,0 +1,43 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  --bg-gradient: radial-gradient(1200px 600px at 20% 10%, rgba(0,230,166,0.15) 0%, transparent 60%), radial-gradient(1000px 500px at 80% 80%, rgba(57,255,20,0.12) 0%, transparent 70%), linear-gradient(180deg, #0b1020 0%, #0a0f1f 100%);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-gradient);
+}
+
+.glass {
+  background-color: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 8px 24px rgba(50,230,117,0.25);
+}
+
+.neon {
+  color: #32E675;
+}
+
+.neon-glow {
+  color: #32E675;
+  text-shadow: 0 0 6px rgba(50,230,117,0.7), 0 0 12px rgba(50,230,117,0.5);
+}
+
+.hydrogen-header {
+  background: radial-gradient(800px 400px at 20% 20%, rgba(50,230,117,0.15) 0%, transparent 60%),
+              radial-gradient(800px 400px at 80% 60%, rgba(0,230,166,0.12) 0%, transparent 70%),
+              linear-gradient(180deg, #0b1020 0%, #0a0f1f 100%);
+}
+
+.hydrogen-hero {
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(50,230,117,0.2) 0%, transparent 60%),
+              radial-gradient(1200px 600px at 90% 80%, rgba(0,230,166,0.15) 0%, transparent 70%),
+              linear-gradient(180deg, #0b1020 0%, #0a0f1f 100%);
+}

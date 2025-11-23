@@ -1,0 +1,131 @@
+{
+  "plantState": {
+    "kpis": [
+      { "title": "Electrolyzer Performance", "value": "96%", "subtitle": "+1.4%" },
+      { "title": "Water Usage", "value": "22.4 m³/day", "subtitle": "-0.6%" },
+      { "title": "Temperature", "value": "65°C", "subtitle": "Stable" },
+      { "title": "Pressure", "value": "12.3 bar", "subtitle": "+0.2 bar" }
+    ],
+    "renewableInput": [
+      { "name": "00:00", "solar": 12, "wind": 28, "hydro": 18 },
+      { "name": "02:00", "solar": 8, "wind": 30, "hydro": 18 },
+      { "name": "04:00", "solar": 6, "wind": 32, "hydro": 18 },
+      { "name": "06:00", "solar": 15, "wind": 34, "hydro": 18 },
+      { "name": "08:00", "solar": 40, "wind": 26, "hydro": 18 },
+      { "name": "10:00", "solar": 55, "wind": 20, "hydro": 18 },
+      { "name": "12:00", "solar": 68, "wind": 18, "hydro": 18 },
+      { "name": "14:00", "solar": 72, "wind": 22, "hydro": 18 },
+      { "name": "16:00", "solar": 60, "wind": 26, "hydro": 18 },
+      { "name": "18:00", "solar": 35, "wind": 30, "hydro": 18 },
+      { "name": "20:00", "solar": 20, "wind": 34, "hydro": 18 },
+      { "name": "22:00", "solar": 10, "wind": 36, "hydro": 18 }
+    ],
+    "efficiency": [
+      { "name": "M1", "efficiency": 90 },
+      { "name": "M2", "efficiency": 91 },
+      { "name": "M3", "efficiency": 92 },
+      { "name": "M4", "efficiency": 92 },
+      { "name": "M5", "efficiency": 93 },
+      { "name": "M6", "efficiency": 94 }
+    ],
+    "alerts": [
+      { "severity": "high", "message": "Stack 3 vibration above threshold", "action": "Schedule inspection" },
+      { "severity": "medium", "message": "Cooling loop delta rising", "action": "Increase flow rate" }
+    ]
+  },
+  "transport": {
+    "optimizerDefaults": { "cost": 50, "time": 6, "weather": "Clear", "traffic": "Moderate" },
+    "waypoints": [
+      { "name": "Plant A" },
+      { "name": "City Hub" },
+      { "name": "Rail Yard" }
+    ],
+    "fleetRecommendations": [
+      { "mode": "Liquid H2", "cost": 3.9, "distance": 120, "efficiency": 88, "safety": "High" },
+      { "mode": "Ammonia", "cost": 3.5, "distance": 240, "efficiency": 82, "safety": "Medium" },
+      { "mode": "LOHC", "cost": 4.4, "distance": 180, "efficiency": 78, "safety": "Medium" },
+      { "mode": "Pipeline", "cost": 2.2, "distance": 40, "efficiency": 95, "safety": "High" }
+    ],
+    "dispatch": [
+      { "asset": "TR-21", "route": "Plant A → City Hub", "load": "1.2 t", "eta": "1h 10m", "status": "En Route" },
+      { "asset": "TR-32", "route": "Plant B → Rail Yard", "load": "0.8 t", "eta": "2h 05m", "status": "Scheduled" },
+      { "asset": "TR-27", "route": "City Hub → EcoChem", "load": "0.6 t", "eta": "45m", "status": "En Route" }
+    ]
+  },
+  "marketplace": {
+    "orders": [
+      { "id": "#M501", "product": "H2 Bulk", "price": "$3.8/kg", "qty": "1.5 t", "status": "Open" },
+      { "id": "#M502", "product": "H2 Fuel", "price": "$4.2/kg", "qty": "0.9 t", "status": "Filled" },
+      { "id": "#M503", "product": "H2 Gas", "price": "$3.6/kg", "qty": "1.2 t", "status": "Open" }
+    ],
+    "tracking": [
+      { "orderId": "#M502", "progress": 100, "location": "Delivered" },
+      { "orderId": "#M503", "progress": 40, "location": "On Route" }
+    ]
+  },
+  "revenue": {
+    "summary": { "totalRevenue": 1200000, "costPerKg": 3.8 },
+    "carbonIntensity": [
+      { "name": "M1", "ci": 5.4 },
+      { "name": "M2", "ci": 5.2 },
+      { "name": "M3", "ci": 5.0 },
+      { "name": "M4", "ci": 4.9 },
+      { "name": "M5", "ci": 4.7 },
+      { "name": "M6", "ci": 4.6 }
+    ],
+    "profit": [
+      { "name": "M1", "profit": 320000 },
+      { "name": "M2", "profit": 350000 },
+      { "name": "M3", "profit": 370000 },
+      { "name": "M4", "profit": 360000 },
+      { "name": "M5", "profit": 390000 },
+      { "name": "M6", "profit": 410000 }
+    ],
+    "prediction": [
+      { "year": "2025", "value": 1.3 },
+      { "year": "2026", "value": 1.6 },
+      { "year": "2027", "value": 1.9 },
+      { "year": "2028", "value": 2.2 }
+    ]
+  },
+  "operators": {
+    "roster": [
+      { "name": "A. Sharma", "shift": "Day", "role": "Plant Operator" },
+      { "name": "K. Patel", "shift": "Night", "role": "Transport Lead" },
+      { "name": "L. Nguyen", "shift": "Day", "role": "Market Ops" },
+      { "name": "Z. Khan", "shift": "Evening", "role": "Analytics" }
+    ],
+    "details": [
+      { "name": "A. Sharma", "tasks": "Calibration, Safety", "performance": "A" },
+      { "name": "K. Patel", "tasks": "Dispatch, Routing", "performance": "B+" },
+      { "name": "L. Nguyen", "tasks": "Pricing, Settlement", "performance": "A-" }
+    ],
+    "attendance": { "present": 22, "absent": 2, "onLeave": 1 }
+  },
+  "analytics": {
+    "prodCons": [
+      { "name": "00:00", "production": 820, "consumption": 780 },
+      { "name": "04:00", "production": 860, "consumption": 800 },
+      { "name": "08:00", "production": 900, "consumption": 820 },
+      { "name": "12:00", "production": 940, "consumption": 860 },
+      { "name": "16:00", "production": 920, "consumption": 880 },
+      { "name": "20:00", "production": 880, "consumption": 820 }
+    ],
+    "kpis": [
+      { "title": "Model Accuracy", "value": "93%" },
+      { "title": "Data Throughput", "value": "2.3 GB/h" },
+      { "title": "Alerts Last 24h", "value": "3" }
+    ],
+    "carbon": [
+      { "name": "W1", "ci": 4.8 },
+      { "name": "W2", "ci": 4.7 },
+      { "name": "W3", "ci": 4.6 },
+      { "name": "W4", "ci": 4.5 }
+    ],
+    "predictions": [
+      { "label": "Demand Spike", "score": 0.72 },
+      { "label": "Asset Failure", "score": 0.18 },
+      { "label": "Price Drop", "score": 0.41 }
+    ]
+  }
+}
